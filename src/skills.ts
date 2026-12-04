@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parse } from "emo-a/kb";
+import { parse } from "@newjerseystyle/emo/kb";
 
 export interface SkillFile {
   name: string;
@@ -12,7 +12,7 @@ export interface SkillFile {
 
 /** The emo-* skills shipped with emo-a (the process is defined once, there). */
 export function loadSkills(): SkillFile[] {
-  const root = path.join(path.dirname(fileURLToPath(import.meta.resolve("emo-a/package.json"))), "skills");
+  const root = path.join(path.dirname(fileURLToPath(import.meta.resolve("@newjerseystyle/emo/package.json"))), "skills");
   return fs
     .readdirSync(root, { withFileTypes: true })
     .filter((e) => e.isDirectory() && fs.existsSync(path.join(root, e.name, "SKILL.md")))

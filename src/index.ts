@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Plugin } from "@opencode/plugin";
-import { openStore } from "emo-a/kb";
+import { openStore } from "@newjerseystyle/emo/kb";
 import { buildContext } from "./context";
 import { runEmo } from "./emo";
 import { loadSkills } from "./skills";

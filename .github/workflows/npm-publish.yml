@@ -1,41 +1,45 @@
 name: Publish to npm
 
 on:
- push:
-   tags:
-     - 'v*'
- workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # OIDC token for npm trusted publishing
 
 jobs:
- publish:
-   runs-on: ubuntu-latest
-   steps:
-     - uses: actions/checkout@v4
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-     - name: Setup Node.js
-       uses: actions/setup-node@v4
-       with:
-         node-version: '20'
-         registry-url: 'https://registry.npmjs.org'
+      # Node 24 ships npm >= 11.5.1, which trusted publishing requires.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
 
-     - name: Install Bun
-       run: |
-         curl -fsSL https://bun.sh/install.sh | bash
-         echo "$HOME/.bun/bin" >> $GITHUB_PATH
+      - name: Install Bun
+        run: |
+          curl -fsSL https://bun.sh/install.sh | bash
+          echo "$HOME/.bun/bin" >> $GITHUB_PATH
 
-     - name: Install dependencies
-       run: bun install
+      # @newjerseystyle/emo must already be published: this package imports it.
+      # No --frozen-lockfile: the lock is regenerated once the core version exists.
+      - name: Install dependencies
+        run: bun install
 
-     - name: Run tests
-       run: bun test
+      - name: Type check
+        run: bun run typecheck
 
-     - name: Type check
-       run: bun run typecheck
+      - name: Test
+        run: bun test
 
-     - name: Build
-       run: bun run build
-
-     - name: Publish to npm
-       run: npm publish --access public
-       env:
-         NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish
+        run: npm publish --access public
+        # No NODE_AUTH_TOKEN: npm authenticates with the GitHub OIDC token.
+        # Requires a trusted publisher for emo-c on npmjs.com
+        # (package Settings -> Trusted publishing -> GitHub Actions).

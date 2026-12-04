@@ -1,4 +1,4 @@
-import type { Doc } from "emo-a/kb";
+import type { Doc } from "@newjerseystyle/emo/kb";
 
 const str = (d: Doc, key: string): string => (typeof d.frontmatter[key] === "string" ? (d.frontmatter[key] as string) : "");
 

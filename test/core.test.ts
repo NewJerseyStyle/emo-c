@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import type { Doc } from "emo-a/kb";
+import type { Doc } from "@newjerseystyle/emo/kb";
 import { buildContext, current } from "../src/context";
 import { NUDGE, Tracker } from "../src/tracker";
 

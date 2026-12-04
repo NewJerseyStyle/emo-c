@@ -1,16 +1,34 @@
 {
   "name": "emo-c",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "OpenCode 2 plugin: project-level plans, lessons and closures shared through a git branch (emo-a core)",
   "author": "NewJerseyStyle",
   "license": "MIT",
   "homepage": "https://github.com/NewJerseyStyle/emo-c",
-  "repository": { "type": "git", "url": "https://github.com/NewJerseyStyle/emo-c.git" },
-  "bugs": { "url": "https://github.com/NewJerseyStyle/emo-c/issues" },
-  "keywords": ["opencode", "opencode-plugin", "knowledge-base", "sdlc", "lessons-learned"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NewJerseyStyle/emo-c.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NewJerseyStyle/emo-c/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "knowledge-base",
+    "sdlc",
+    "lessons-learned",
+    "emoc",
+    "coding-agent"
+  ],
   "type": "module",
-  "exports": { ".": "./src/index.ts", "./server": "./src/index.ts" },
-  "files": ["src"],
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "bun test",
@@ -18,7 +36,7 @@
   },
   "dependencies": {
     "@opencode/plugin": "2.2.0",
-    "emo-a": "github:NewJerseyStyle/emo-a#ceea685f98e53aedaf58311b3ab8c65ac4012cda"
+    "@newjerseystyle/emo": "0.3.0"
   },
   "devDependencies": {
     "@types/bun": "latest",

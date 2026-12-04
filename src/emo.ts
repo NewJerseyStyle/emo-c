@@ -1,4 +1,4 @@
-import { run } from "emo-a/cli";
+import { run } from "@newjerseystyle/emo/cli";
 
 export interface EmoResult {
   ok: boolean;
